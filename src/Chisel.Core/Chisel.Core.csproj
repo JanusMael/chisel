@@ -26,6 +26,9 @@
     <PackageReference Include="Microsoft.Build.Framework" Version="18.7.1" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.14.28" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Build.Utilities.Core" Version="17.14.28" ExcludeAssets="runtime" PrivateAssets="all" />
+    <!-- Microsoft.Build.Framework 18, which Roslyn 5.12 asks for, brings it in with its runtime
+         assembly, which MSBuildLocator refuses beside the SDK's own (MSBL001). -->
+    <PackageReference Include="Microsoft.NET.StringTools" Version="18.7.1" ExcludeAssets="runtime" PrivateAssets="all" />
     <!-- Brought in by Microsoft.Build.Tasks.Core, whose 9.0.0 has a known vulnerability (NU1902,
          GHSA-2fmv-rv2c-59x7). Like the packages above it is compiled against and never shipped. -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" ExcludeAssets="runtime" PrivateAssets="all" />

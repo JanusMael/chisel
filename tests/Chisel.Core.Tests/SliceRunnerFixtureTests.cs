@@ -129,6 +129,27 @@ public sealed class SliceRunnerFixtureTests
         buildResult.ExitCode.Should().Be(0, $"slice csproj must build with no warnings. stdout:\n{buildResult.Stdout}\nstderr:\n{buildResult.Stderr}");
     }
 
+    /// <summary>
+    /// chisel carries a Roslyn of its own. One older than the SDK's reads a project on the SDK's default language
+    /// as its own newest one, writes that into the slice, and the slice does not build (CS9327 for C# 15).
+    /// </summary>
+    [Fact]
+    public async Task CSharp15_SliceKeepsTheLanguageVersion_AndBuilds()
+    {
+        var outDir = FixturePaths.CreateTempOutputDir(nameof(CSharp15_SliceKeepsTheLanguageVersion_AndBuilds));
+        var options = new SliceOptions(
+            SolutionPath: FixturePaths.Solution("CSharp15", "CSharp15.sln"),
+            TypeName: "CSharp15.Roster",
+            OutputDirectory: outDir);
+
+        var result = await SliceRunner.RunAsync(options);
+
+        XDocument.Load(result.CsprojPath).Descendants("LangVersion").Single().Value.Should().Be("15.0");
+
+        var buildResult = RunDotnet(outDir, $"build \"{result.CsprojPath}\" -v:minimal");
+        buildResult.ExitCode.Should().Be(0, $"the slice must build. stdout:\n{buildResult.Stdout}\nstderr:\n{buildResult.Stderr}");
+    }
+
     [Fact]
     public async Task Generics_OnOpenGeneric_PullsConstraintInterface_AndDerivedImpl_AndBuilds()
     {
