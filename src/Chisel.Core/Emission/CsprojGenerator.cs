@@ -49,7 +49,7 @@ public static class CsprojGenerator
         var nullable = MapNullable(nullProject?.Nullable);
         WarnIfDisagree(warnings, projects, "Nullable", p => p.Nullable);
 
-        var targetFramework = baseline?.TargetFramework ?? "net10.0";
+        var targetFramework = baseline?.TargetFramework ?? "net11.0";
         WarnIfDisagree(warnings, projects, "TargetFramework", p => p.TargetFramework);
 
         var allowUnsafe = projects.Any(p => p.AllowUnsafeBlocks);
