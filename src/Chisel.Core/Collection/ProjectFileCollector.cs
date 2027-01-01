@@ -45,7 +45,7 @@ public static class ProjectFileCollector
                 result.Add(new CollectedProject(
                     Name: project.Name,
                     FilePath: project.FilePath!,
-                    TargetFramework: ExtractTargetFramework(compilation) ?? "net10.0",
+                    TargetFramework: ExtractTargetFramework(compilation) ?? "net11.0",
                     Sdk: sdk,
                     LangVersion: parse.LanguageVersion.ToDisplayString(),
                     Nullable: opts.NullableContextOptions.ToString(),

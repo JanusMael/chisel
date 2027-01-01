@@ -5,7 +5,7 @@
 [![Latest release](https://img.shields.io/github/v/release/JanusMael/chisel?label=latest)](https://github.com/JanusMael/chisel/releases/latest)
 [![NuGet](https://img.shields.io/nuget/v/Bennewitz.Ninja.Chisel.svg?label=nuget)](https://www.nuget.org/packages/Bennewitz.Ninja.Chisel)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![.NET 11](https://img.shields.io/badge/.NET-11-512BD4)](https://dotnet.microsoft.com/download/dotnet/11.0)
 [![Sponsor](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/JanusMael)
 
 Carve out the minimal set of C# source files needed to compile a single type — a clean slice of a
@@ -68,7 +68,11 @@ it is recorded in `references.json` and as a `<PackageReference>`, but its sourc
 
 ## Requirements
 
-- **.NET 10 SDK** (pinned via `global.json` to `10.0.300`).
+- **.NET 11 SDK**, to install the .NET tool and to build chisel (`global.json` names `11.0.100`
+  and rolls forward within 11.0).
+- With only a .NET 10 SDK, use a [pre-built binary](#pre-built-binaries), or install the last
+  version of the tool built for .NET 10:
+  `dotnet tool install --global Bennewitz.Ninja.Chisel --version 2026.3.819`.
 - The target solution should be **restored** so package metadata resolves — either run
   `dotnet restore` yourself, or pass `--restore` to have chisel do it first.
 
@@ -104,7 +108,7 @@ per-platform archives:
 | macOS (Intel) | `chisel-<version>-osx-x64.tar.gz` |
 | macOS (Apple Silicon) | `chisel-<version>-osx-arm64.tar.gz` |
 
-> **These binaries still require a .NET 10 SDK on the machine.** Unlike a typical self-contained
+> **These binaries still require a .NET SDK on the machine, 10 or 11.** Unlike a typical self-contained
 > app, chisel locates and drives the installed SDK's MSBuild at run time (via `MSBuildLocator`); the
 > `Microsoft.Build.*` engine assemblies are deliberately *not* bundled. The archives only save you
 > the `dotnet tool install` step. Since any machine that can build the solution you're slicing
@@ -218,7 +222,7 @@ dotnet chisel --type <FQN> --solution <path.sln> --output <dir> [options]
 | `4` | Workspace failed to load (try `--allow-partial`) |
 | `5` | Solution file not found |
 | `6` | Completed with error-severity diagnostics (only under `--strict`) |
-| `7` | No .NET SDK / MSBuild found (install the .NET 10 SDK — see [Requirements](#requirements)) |
+| `7` | No .NET SDK / MSBuild found (install the .NET 11 SDK — see [Requirements](#requirements)) |
 | `130` | Canceled (Ctrl+C) |
 
 ---
@@ -270,7 +274,7 @@ warning you when they do.
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <LangVersion>14.0</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -293,7 +297,7 @@ warning you when they do.
     {
       "path": "C:\\...\\Shapes\\Composite\\Group.cs",
       "project": "Composite",
-      "targetFramework": "net10.0",
+      "targetFramework": "net11.0",
       "isGenerated": false,
       "containsSymbols": [ "global::Composite.Group" ]
     }
@@ -318,7 +322,7 @@ NuGet packages and framework assemblies the slice depends on but does **not** ve
   "frameworkAssemblies": [
     {
       "name": "System.Runtime",
-      "version": "10.0.0.0",
+      "version": "11.0.0.0",
       "path": "C:\\Program Files\\dotnet\\packs\\Microsoft.NETCore.App.Ref\\...\\System.Runtime.dll"
     }
   ]
@@ -426,7 +430,7 @@ warning and the C# projects load normally.
 
 | Symptom | Fix |
 |---------|-----|
-| `No .NET SDK was found` (exit 7) | Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and ensure `dotnet` is on your `PATH`. A self-contained binary still needs it. |
+| `No .NET SDK was found` (exit 7) | Install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) and ensure `dotnet` is on your `PATH`. A self-contained binary still needs it. |
 | `Type ... not found` | Check the FQN and arity (`Foo<>` not `Foo`); ensure the solution is restored. |
 | `... is ambiguous` (exit 3) | Pass `--project <name>` to pick the declaring project. |
 | Workspace load failure (exit 4) | `dotnet restore` the solution; if one project is broken, try `--allow-partial`. |

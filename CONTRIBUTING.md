@@ -21,7 +21,7 @@ For what chisel does and how to use it, see [README.md](README.md). For the deep
 
 **Prerequisites:**
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (pinned via `global.json` to `10.0.300`).
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) (`global.json` names `11.0.100` and rolls forward within 11.0).
 - [PowerShell 7+](https://github.com/PowerShell/PowerShell) (`pwsh`) — for the build scripts under `build/`.
 - Git.
 
