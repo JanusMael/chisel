@@ -126,7 +126,7 @@ public static partial class SliceRunner
                 AbsolutePath: f.FilePath,
                 ProjectName: f.Project.Name,
                 ProjectFilePath: f.Project.FilePath ?? "",
-                TargetFramework: meta?.TargetFramework ?? "net10.0",
+                TargetFramework: meta?.TargetFramework ?? "net11.0",
                 ContainingSymbols: f.ContainingSymbols.Select(s => s.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)).Distinct(StringComparer.Ordinal).ToList(),
                 IsGenerated: f.IsGenerated,
                 GeneratedText: f.GeneratedText);
@@ -146,7 +146,7 @@ public static partial class SliceRunner
                 AbsolutePath: SynthesizedGlobalUsingsMarker,
                 ProjectName: "",
                 ProjectFilePath: "",
-                TargetFramework: projects.FirstOrDefault()?.TargetFramework ?? "net10.0",
+                TargetFramework: projects.FirstOrDefault()?.TargetFramework ?? "net11.0",
                 ContainingSymbols: [],
                 IsGenerated: true,
                 GeneratedText: text));

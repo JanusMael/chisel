@@ -15,7 +15,7 @@ public static class MsBuildBootstrapper
     public const string NoSdkMessage =
         "No .NET SDK was found on this machine. chisel uses MSBuild — which ships with the .NET " +
         "SDK — to load and analyze projects, so a .NET SDK must be installed even when running a " +
-        "self-contained chisel binary. Install the .NET SDK (10.x) from " +
+        "self-contained chisel binary. Install the .NET SDK (11.x) from " +
         "https://dotnet.microsoft.com/download, make sure 'dotnet' is on your PATH, then re-run.";
 
     /// <summary>

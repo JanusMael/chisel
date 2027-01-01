@@ -66,7 +66,7 @@ public sealed class CsprojGeneratorTests
     public void RootNamespace_IsEmitted_WhenSet()
     {
         var doc = WriteAndLoad([Project("A", [], rootNamespace: "My.Root.Namespace")], []);
-        doc.Descendants("RootNamespace").FirstOrDefault()?.Value
+        (doc.Descendants("RootNamespace").FirstOrDefault()?.Value)
             .Should().Be("My.Root.Namespace", "a non-default RootNamespace must be carried into the slice csproj");
     }
 
