@@ -15,17 +15,20 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.6.0" />
-    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.6.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.12.0" />
     <PackageReference Include="Microsoft.Build.Locator" Version="1.11.2" />
     <!-- Microsoft.Build.* assemblies are loaded at runtime from the installed SDK by
          MSBuildLocator. Direct references would conflict — exclude runtime assets and mark
          private so they don't propagate to consumers. Versions must match or exceed what
          Workspaces.MSBuild requests transitively (>= 17.11.48). -->
     <PackageReference Include="Microsoft.Build" Version="17.14.28" ExcludeAssets="runtime" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.Build.Framework" Version="17.14.28" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Build.Framework" Version="18.7.1" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Build.Tasks.Core" Version="17.14.28" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Build.Utilities.Core" Version="17.14.28" ExcludeAssets="runtime" PrivateAssets="all" />
+    <!-- Microsoft.Build.Framework 18, which Roslyn 5.12 asks for, brings it in with its runtime
+         assembly, which MSBuildLocator refuses beside the SDK's own (MSBL001). -->
+    <PackageReference Include="Microsoft.NET.StringTools" Version="18.7.1" ExcludeAssets="runtime" PrivateAssets="all" />
     <!-- Brought in by Microsoft.Build.Tasks.Core, whose 9.0.0 has a known vulnerability (NU1902,
          GHSA-2fmv-rv2c-59x7). Like the packages above it is compiled against and never shipped. -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" ExcludeAssets="runtime" PrivateAssets="all" />
